@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.next-dev/
+.env*.local
+*.tsbuildinfo
+.DS_Store
+
+# Private interview notes
+docs/INTERVIEW_GUIDE.*
