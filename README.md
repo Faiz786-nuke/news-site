@@ -75,6 +75,12 @@ What to know about safety:
 
 Before other people use this, add user accounts and https, and check Angel One's terms.
 
+## Reading it on your phone
+
+The site can run on Vercel, set to private so that only you can open it. `vercel.json` runs it from Mumbai. `.vercelignore` leaves the portfolio out of the hosted site, so that part works only on your own computer. Every push to GitHub updates the hosted site.
+
+Do not add `ANGEL_ONE_API_KEY` to Vercel. The hosted site does not use it.
+
 ## Where IPO dates come from
 
 There is no free official source, and the broker sites do not allow copying. So the site reads the IPO articles it already lists, takes the dates they state, and goes with the date most outlets agree on. Each issue names its source. If only the closing date is known, allotment and listing are worked out from it (one and three working days later) and marked as estimates. Only fixed national holidays are counted, so an estimate can be a day or so early.

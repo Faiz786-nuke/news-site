@@ -3,6 +3,7 @@
 import { ArrowRight, Search, Wallet } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { HAS_PORTFOLIO } from "@/lib/desks";
 import type { Series } from "@/lib/stocks";
 import type { MarketQuote, StockQuote } from "@/lib/types";
 import { useShell } from "./context";
@@ -41,7 +42,7 @@ export function MarketDesk({ quotes, stocks }: { quotes: MarketQuote[]; stocks: 
         <button type="button" className="find-stock" onClick={openSearch}>
           <Search size={20} aria-hidden="true" /><span>Find any NSE or BSE stock and see its price history</span>
         </button>
-        <Link className="portfolio-link" href="/portfolio"><Wallet size={20} aria-hidden="true" />My portfolio<ArrowRight size={17} aria-hidden="true" /></Link>
+        {HAS_PORTFOLIO && <Link className="portfolio-link" href="/portfolio"><Wallet size={20} aria-hidden="true" />My portfolio<ArrowRight size={17} aria-hidden="true" /></Link>}
       </div>
       <div className="row"><IndexTiles quotes={quotes} /></div>
       {mine.length + rest.length > 0 && (

@@ -24,6 +24,8 @@ export default (phase: string): NextConfig => {
   const dev = phase === PHASE_DEVELOPMENT_SERVER;
   if (dev) keepAccessOutOfTrace();
   return {
+    // The hosted site has no portfolio: .vercelignore leaves its files out, and this hides the links to it.
+    env: { HAS_PORTFOLIO: process.env.VERCEL ? "" : "yes" },
     // The badge sat on top of the phone tab bar. Errors still show without it.
     devIndicators: false,
     // The same address stays out of the terminal.

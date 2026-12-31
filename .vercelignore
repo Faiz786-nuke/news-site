@@ -1,0 +1,9 @@
+# The portfolio stays on your own computer. Its sign-in could also place orders,
+# and it is kept in the memory of one server, which a hosted site does not have.
+/src/app/portfolio
+/src/app/api/portfolio
+/src/components/PortfolioPage.tsx
+/src/lib/angel-one.ts
+/src/lib/broker-session.ts
+/src/lib/portfolio.ts
+/src/lib/portfolio.test.ts

@@ -12,6 +12,9 @@ export const DESKS: { id: DeskId; path: string; name: string; short: string; not
 /** Every set of stories a page can ask for. */
 export const VIEWS: View[] = ["today", "catch-up", "all", ...DESKS.map((d) => d.id)];
 
+/** False on the hosted site, which is built without the portfolio. Set in next.config.ts. */
+export const HAS_PORTFOLIO = process.env.HAS_PORTFOLIO === "yes";
+
 export const deskById = (id: DeskId) => DESKS.find((d) => d.id === id)!;
 
 export const CHANNELS: { id: ChannelId; name: string; symbol?: string; unit?: "usd" | "inr" | "pct" }[] = [

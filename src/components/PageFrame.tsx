@@ -3,6 +3,7 @@
 import { ArrowUp, GalleryHorizontalEnd, SlidersHorizontal, Wallet } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { HAS_PORTFOLIO } from "@/lib/desks";
 import { BIG_NAMES, stockPath, symbolOf } from "@/lib/stocks";
 import type { NewsPayload } from "@/lib/types";
 import { useShell } from "./context";
@@ -36,7 +37,7 @@ export function PageFrame({ news, fresh = 0, onFresh, children }: {
           <div className="foot-columns">
             <nav aria-labelledby="foot-pages"><h2 id="foot-pages">Pages</h2>
               <ul>{PAGES.map(({ id, path, name, icon: Icon }) => <li key={id}><Link href={path}><Icon size={17} aria-hidden="true" />{name}</Link></li>)}
-                <li><Link href="/portfolio"><Wallet size={17} aria-hidden="true" />My portfolio</Link></li>
+                {HAS_PORTFOLIO && <li><Link href="/portfolio"><Wallet size={17} aria-hidden="true" />My portfolio</Link></li>}
                 <li><Link href="/catch-up"><GalleryHorizontalEnd size={17} aria-hidden="true" />Catch up</Link></li>
                 <li><Link href="/your-news"><SlidersHorizontal size={17} aria-hidden="true" />Your news</Link></li></ul></nav>
             <nav aria-labelledby="foot-markets"><h2 id="foot-markets">Market prices</h2>
