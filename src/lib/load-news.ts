@@ -126,6 +126,8 @@ function markFound(stories: Story[], now: number): Story[] {
 
 /** Every site a story has linked to since the server started. */
 const publishers = (shared.newsPublishers ??= new Set<string>());
+/** Outlets with a feed of their own. A page can show their stories after the feed stops answering. */
+const OUTLETS = new Set(SOURCES.filter((s) => !s.format).map((s) => new URL(s.url).hostname));
 
 export async function isKnownPublisher(url: string): Promise<boolean> {
   let host: string;
@@ -134,6 +136,7 @@ export async function isKnownPublisher(url: string): Promise<boolean> {
   } catch {
     return false;
   }
+  if (OUTLETS.has(host)) return true;
   if (!publishers.has(host)) await edition();
   return publishers.has(host);
 }

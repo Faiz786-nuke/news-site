@@ -75,4 +75,7 @@ test("a publisher found by one route is known to the others", async () => {
   const { isKnownPublisher } = await import("./load-news.ts");
   assert.equal(await isKnownPublisher("https://paper.test/story"), true);
   assert.equal(await isKnownPublisher("https://stranger.test/story"), false);
+  // Its feed did not answer this server, but an earlier page can still show its stories.
+  assert.equal(await isKnownPublisher("https://www.arabnews.com/node/1"), true);
+  assert.equal(await isKnownPublisher("https://www.bing.com/news"), false);
 });
